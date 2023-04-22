@@ -29,13 +29,13 @@ In order to indicate unexpected errors to the developer or to be able to display
 External target plugins can be written in any language, as mentioned earlier, but must be compiled into a format so that it can be executed via a simple command on the operating system. Ymir will start these plugins as a child process and wait until a successful status code is returned. If no successful status code is returned, the application is aborted and the error stream stderr is output. The external program is started with an argument. The argument contains a base64 encoded string which is a JSON representation of the following object:
 ```json
 {
-    "project": "\<ProjectNode\>",
+    "project": "ProjectNode",
     "config": {},
     "output": "some/path/"
 }
 ```
 
-The structure of the "<ProjectNode>" can be read here: https://github.com/ymirscript/ymir/blob/main/library/script/nodes.ts
+The structure of the "ProjectNode" can be read here: https://github.com/ymirscript/ymir/blob/main/library/script/nodes.ts
 For the "config" field see [Plugin configuration](#plugin-configuration).
 
 The plugin should then compile the project node into its final form and save it to the output directory, exiting on success with status code 0.
