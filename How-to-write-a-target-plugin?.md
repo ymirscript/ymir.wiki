@@ -37,3 +37,5 @@ External target plugins can be written in any language, as mentioned earlier, bu
 
 The structure of the "<ProjectNode>" can be read here: https://github.com/ymirscript/ymir/blob/main/library/script/nodes.ts
 For the "config" field see [Plugin configuration](#plugin-configuration).
+
+The plugin should then compile the project node into its final form and save it to the output directory, exiting on success with status code 0.
