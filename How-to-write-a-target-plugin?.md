@@ -19,6 +19,9 @@ In the file itself then a class must be created, the name itself does not matter
 #### Register the plugin
 In order for Ymir to also recognize the target plugin, it must be stored as an instance in the cli.ts in the `compiler/` folder under `const plugins = [...]`.
 
+#### Plugin configuration
+If certain options can be chosen for the custom compiler, they can be declared in the ymir.json under the field "target". These are then automatically in the `context.config` property.
+
 #### Error Handling
 In order to indicate unexpected errors to the developer or to be able to display information in general, the `Logger` class can be used. It contains static method to output information. If a fatal error occurs during compilation, where the process should be terminated immediately, an `AbortError` can simply be thrown. Ymir catches this error in a higher level and aborts the process immediately with the `Aborting.` message.
 
@@ -26,10 +29,11 @@ In order to indicate unexpected errors to the developer or to be able to display
 External target plugins can be written in any language, as mentioned earlier, but must be compiled into a format so that it can be executed via a simple command on the operating system. Ymir will start these plugins as a child process and wait until a successful status code is returned. If no successful status code is returned, the application is aborted and the error stream stderr is output. The external program is started with an argument. The argument contains a base64 encoded string which is a JSON representation of the following object:
 ```json
 {
-    "project": ProjectNode,
-    "config": { [key: string]: any },
-    "output": string
+    "project": "<ProjectNode>",
+    "config": {},
+    "output": "some/path/"
 }
 ```
 
-The structure of the "ProjectNode" can be read here: https://github.com/ymirscript/ymir/blob/main/library/script/nodes.ts
+The structure of the "<ProjectNode>" can be read here: https://github.com/ymirscript/ymir/blob/main/library/script/nodes.ts
+For the "config" field see [Plugin configuration](#plugin-configuration).
