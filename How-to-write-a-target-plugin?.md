@@ -17,7 +17,7 @@ Since internal target plugins live in the same project as the compiler, the main
 In the file itself then a class must be created, the name itself does not matter, but should be exported via the `export default` keyword standardized. The class must inherit from the class `PluginBase` whereby the method `compile(IPluginContext): void` must be overwritten. In addition, a getter for `targetFor(): string | undefined` must be implemented. The getter returns the name of the target language (which is then called in YmirScript by `target <name>`). Now the actual compile can be developed in the `compile` method. In the `context` parameter are all needed information like the topmost `ProjectNode` or the path to the output folder. 
 
 #### Register the plugin
-In order for Ymir to also recognize the target plugin, it must be stored as an instance in the cli.ts in the `compiler/` folder under `const plugins = [..]`.
+In order for Ymir to also recognize the target plugin, it must be stored as an instance in the cli.ts in the `compiler/` folder under `const plugins = [...]`.
 
 #### Error Handling
 In order to indicate unexpected errors to the developer or to be able to display information in general, the `Logger` class can be used. It contains static method to output information. If a fatal error occurs during compilation, where the process should be terminated immediately, an `AbortError` can simply be thrown. Ymir catches this error in a higher level and aborts the process immediately with the `Aborting.` message.
