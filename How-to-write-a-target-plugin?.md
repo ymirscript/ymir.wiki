@@ -39,3 +39,6 @@ The structure of the "<ProjectNode>" can be read here: https://github.com/ymirsc
 For the "config" field see [Plugin configuration](#plugin-configuration).
 
 The plugin should then compile the project node into its final form and save it to the output directory, exiting on success with status code 0.
+
+#### How to use them?
+Before such plugins can be used, they must be installed. There are 2 different methods. Method 1 would be the manual installation and method 2 the automatic. For the automatic method, a bit of preparatory work must be done by the developer of the plugin, for the manual method, only the plugin must be compiled into an executable form and made available. 
