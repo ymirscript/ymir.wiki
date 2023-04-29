@@ -82,7 +82,8 @@ use env;
 
 use cors(
 	origin: @env.ALLOWED_ORIGIN
-);```
+);
+```
 
 ## Auth
 The `auth` keyword is used to define authentication blocks. You need to specify a source (header, body, or query) and, optionally, a "field" representing the name in the respective source. With "defaultAccess," you can declare the default value for all routes (whether they are accessible without authentication (public) or require authentication (authenticated)).
@@ -92,7 +93,8 @@ There can be multiple authentication blocks, but only one can declare "defaultAc
 auth Bearer as apiKey (
     source: header,
     defaultAccess: authenticated
-);```
+);
+```
 
 ## Routes
 Routes are declared using REST methods: GET, DELETE, POST, PUT, PATCH, HEAD, and OPTIONS. They are followed by the route with a leading / and, optionally, query parameters with their required types (YmirScript performs type checking out of the box). The "as" keyword can be used to set a name for the route.
@@ -174,6 +176,7 @@ YmirScript allows for an optional configuration file named ymir.json to be place
     "option1": "value1",
      "option2": "value2"
   }
-}```
+}
+```
 
 In this example, the compiled files will be output to the dist directory, the debug mode is enabled, and detailed error output is disabled. The target plugin "customTargetPlugin" has been provided with additional options.
