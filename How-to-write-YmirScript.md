@@ -110,7 +110,8 @@ GET /hello?name=string
             zipCode: int,
             street: string
         }
-    )```
+    )
+```
 
 ## Router
 A router represents a group of routes under a general route. It starts with a leading / and the path, followed by optional "authenticate," "header," and "body" keywords. Headers and bodies are merged with child routes for validation purposes.
